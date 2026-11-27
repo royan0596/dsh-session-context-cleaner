@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tgz
+*.log
+.cleaner-test-runs/
+.release-tools/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

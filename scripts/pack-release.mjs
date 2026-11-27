@@ -1,0 +1,20 @@
+import { createHash } from 'node:crypto';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { root, pkg, validatePackage } from './check-package.mjs';
+import { npmJson } from './npm.mjs';
+
+const dist = resolve(root, 'dist');
+mkdirSync(dist, { recursive: true });
+const info = npmJson(['pack', '--json', '--ignore-scripts', '--pack-destination', 'dist'], root)[0];
+validatePackage(info);
+const sha256 = createHash('sha256').update(readFileSync(resolve(dist, info.filename))).digest('hex');
+writeFileSync(resolve(dist, 'SHA256SUMS.txt'), `${sha256}  ${info.filename}\n`, 'utf8');
+const changelog = readFileSync(resolve(root, 'CHANGELOG.md'), 'utf8');
+const heading = `## ${pkg.version} — `;
+const start = changelog.indexOf(heading);
+if (start < 0) throw new Error(`Missing release notes for ${pkg.version}`);
+const end = changelog.indexOf('\n## ', start + heading.length);
+const section = changelog.slice(start, end < 0 ? undefined : end).trim();
+writeFileSync(resolve(dist, 'RELEASE_NOTES.md'), `${section}\n\n## 安装 / Install\n\n下载本 Release 附件 \`${info.filename}\`。在 DSH 的插件管理中选择添加插件，填写该文件的绝对路径；完成后重启 DSH。GitHub 自动生成的 Source code ZIP 不是 npm 插件安装包。\n\n兼容版本：DeepSeek Harness \`${pkg.engines.dsh}\`。首次安装时，DSH 的包管理器会获取声明的 Zod 依赖；插件本身无安装脚本、无需构建。\n\n## SHA-256\n\n\`\`\`text\n${sha256}  ${info.filename}\n\`\`\`\n`, 'utf8');
+console.log(`Release package: dist/${info.filename}\nSHA-256: ${sha256}`);

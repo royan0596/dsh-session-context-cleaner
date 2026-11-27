@@ -1,0 +1,35 @@
+{
+  "name": "@local/dsh-session-context-cleaner",
+  "version": "2.0.2",
+  "private": true,
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/royan0596/dsh-session-context-cleaner.git" },
+  "homepage": "https://github.com/royan0596/dsh-session-context-cleaner#readme",
+  "bugs": { "url": "https://github.com/royan0596/dsh-session-context-cleaner/issues" },
+  "keywords": ["deepseek-harness", "dsh", "plugin", "context", "conversation"],
+  "description": "Clean selected exchanges and update the current DSH conversation context in place.",
+  "type": "module",
+  "engines": { "dsh": "0.2.2-rc.5", "node": ">=22.13.0" },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "dependencies": { "zod": "4.6.6" },
+  "files": ["index.js", "context.js", "transcript.js", "client.js", "cordis.patch.yml", "locale/*.json", "icon.svg", "README.md", "README.en.md", "CHANGELOG.md", "LICENSE", "scripts", "test"],
+  "scripts": {
+    "test": "node --test",
+    "test:native": "node scripts/run-native.cjs",
+    "check": "node --check index.js && node --check client.js && node --check context.js && node --check transcript.js && node scripts/check-package.mjs",
+    "pack:release": "node scripts/pack-release.mjs"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation", "@deepseek-ai/dsh-api-session-controller", "@deepseek-ai/dsh-client-locale"]
+    }
+  }
+}

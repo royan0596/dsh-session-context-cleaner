@@ -1,0 +1,4 @@
+- insert:
+    - id: session-context-cleaner
+      name: '@local/dsh-session-context-cleaner'
+      config: {}

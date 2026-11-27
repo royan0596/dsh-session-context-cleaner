@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Conversation context cleaner",
+    "description": "Choose Clean context below the composer, select exchanges and choose Clean selected. The current conversation’s context is updated in place, preserving its session ID, workspace and draft, without creating a copy. Retained visible messages and attachment references remain; old summaries, hidden reasoning and tool results leave the model context. Original events remain as audit records. No prompt is sent."
+  }
+}
